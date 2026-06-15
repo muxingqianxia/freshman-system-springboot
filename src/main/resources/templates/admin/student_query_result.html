@@ -1,0 +1,7 @@
+<html th:replace="~{fragments/admin_layout :: layout(~{::content})}" xmlns:th="http://www.thymeleaf.org">
+<body><div th:fragment="content">
+<div class="d-flex justify-content-between align-items-center mb-3"><h5><i class="bi bi-list-ul me-2"></i> <span th:text="${title}"></span></h5><a href="/admin/students/stats" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i> 返回统计页</a></div>
+<div class="card table-card"><div class="card-header"><span>共 <strong th:text="${count}">0</strong> 名学生</span></div>
+<div class="card-body p-0"><div class="table-responsive"><table class="table table-hover mb-0"><thead class="table-light"><tr><th>序号</th><th>学号</th><th>姓名</th><th>性别</th><th>专业</th><th>班级</th><th>楼宇</th><th>寝室</th><th>床位号</th><th>手机</th><th>报到日期</th></tr></thead><tbody><tr th:if="${students==null || students.isEmpty()}"><td colspan="11"><div class="empty-state"><i class="bi bi-inbox"></i><p>暂无学生</p></div></td></tr>
+<tr th:each="s,stat:${students}"><td th:text="${stat.index+1}"></td><td th:text="${s.studentNo}"></td><td th:text="${s.name}"></td><td th:text="${s.gender?:'-'}"></td><td th:text="${s.major?.name?:'-'}"></td><td th:text="${s.classInfo?.name?:'-'}"></td><td th:text="${s.building?.name?:'-'}"></td><td th:text="${s.dormitory?.roomNumber?:'-'}"></td><td th:text="${s.bedNumber?:'-'}"></td><td th:text="${s.phone?:'-'}"></td><td th:text="${s.enrollDate}"></td></tr></tbody></table></div></div></div>
+</div></body></html>

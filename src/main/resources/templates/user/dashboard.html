@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>用户中心 — 大学新生报到管理系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="scanlines"></div>
+<div class="user-wrapper">
+    <div class="user-topbar">
+        <span class="fw-bold" style="color:var(--neon-cyan)!important;font-family:var(--font-display);letter-spacing:0.06em;"><i class="bi bi-cpu"></i> 新生报到管理系统</span>
+        <div><span style="color:rgba(0,240,255,0.5);margin-right:0.8rem;"><i class="bi bi-person-circle"></i> <span th:text="${session.realName}"></span><span class="badge bg-secondary ms-1">普通用户</span></span><a href="/logout" class="btn-neon-sm-outline"><i class="bi bi-box-arrow-right"></i> 退出</a></div>
+    </div>
+    <div class="user-content">
+        <div th:if="${msg}" th:class="'alert alert-'+${type}+' alert-dismissible fade show'" role="alert"><span th:text="${msg}"></span><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+        <div class="row g-3">
+            <div class="col-lg-5"><div class="stat-card"><div class="card-body text-center py-4">
+                <img th:if="${user.photo}" th:src="'/uploads/'+${user.photo}" class="profile-avatar">
+                <i th:unless="${user.photo}" class="bi bi-person-circle" style="font-size:120px;color:var(--neon-cyan);text-shadow:var(--glow-cyan);"></i>
+                <h4 class="mt-3" th:text="${user.realName?:user.username}" style="font-family:var(--font-display);color:var(--neon-cyan);text-shadow:0 0 10px rgba(0,240,255,0.3);"></h4>
+                <p><span class="badge bg-secondary">普通用户</span></p>
+                <div class="text-start mt-3" style="font-family:var(--font-mono);font-size:0.8rem;color:rgba(200,214,229,0.6);">
+                    <p><i class="bi bi-person me-2" style="color:var(--neon-cyan);"></i>用户名：<span th:text="${user.username}" style="color:#c8d6e5;"></span></p>
+                    <p><i class="bi bi-telephone me-2" style="color:var(--neon-cyan);"></i>手机：<span th:text="${user.phone?:'未填写'}" style="color:#c8d6e5;"></span></p>
+                    <p><i class="bi bi-envelope me-2" style="color:var(--neon-cyan);"></i>邮箱：<span th:text="${user.email?:'未填写'}" style="color:#c8d6e5;"></span></p>
+                    <p><i class="bi bi-calendar me-2" style="color:var(--neon-cyan);"></i>注册时间：<span th:text="${user.createTime}" style="color:#c8d6e5;"></span></p>
+                </div>
+            </div></div></div>
+            <div class="col-lg-7"><div class="stat-card"><div class="card-header" style="background:transparent;border-bottom:1px solid rgba(0,240,255,0.1);"><h5 style="font-family:var(--font-display);color:var(--neon-cyan);font-size:0.85rem;letter-spacing:0.06em;margin:0;"><i class="bi bi-pencil-square me-2"></i>修改个人信息</h5></div><div class="card-body">
+                <form method="post" action="/user/profile" enctype="multipart/form-data">
+                    <div class="row"><div class="col-md-6 mb-3"><label class="form-label" style="color:rgba(200,214,229,0.7);">[ 真实姓名 ]</label><input type="text" class="form-control" name="realName" th:value="${user.realName}" style="background:rgba(0,240,255,0.02);border-color:rgba(0,240,255,0.12);color:#c8d6e5;font-family:var(--font-mono);"></div><div class="col-md-6 mb-3"><label class="form-label" style="color:rgba(200,214,229,0.7);">[ 新密码 ]</label><input type="password" class="form-control" name="password" placeholder="留空则不修改" style="background:rgba(0,240,255,0.02);border-color:rgba(0,240,255,0.12);color:#c8d6e5;font-family:var(--font-mono);" minlength="6"></div></div>
+                    <div class="row"><div class="col-md-6 mb-3"><label class="form-label" style="color:rgba(200,214,229,0.7);">[ 手机号码 ]</label><input type="text" class="form-control" name="phone" th:value="${user.phone}" style="background:rgba(0,240,255,0.02);border-color:rgba(0,240,255,0.12);color:#c8d6e5;font-family:var(--font-mono);"></div><div class="col-md-6 mb-3"><label class="form-label" style="color:rgba(200,214,229,0.7);">[ 电子邮箱 ]</label><input type="email" class="form-control" name="email" th:value="${user.email}" style="background:rgba(0,240,255,0.02);border-color:rgba(0,240,255,0.12);color:#c8d6e5;font-family:var(--font-mono);"></div></div>
+                    <div class="mb-3"><label class="form-label" style="color:rgba(200,214,229,0.7);">[ 更新头像 ]</label><input type="file" class="form-control" name="photo" accept="image/*" style="background:rgba(0,240,255,0.02);border-color:rgba(0,240,255,0.12);color:#c8d6e5;"></div>
+                    <button type="submit" class="btn-cyber-primary"><i class="bi bi-check-lg"></i> 保存修改</button>
+                </form>
+            </div></div></div>
+        </div>
+        <div class="stat-card mt-3"><div class="card-body text-center py-5">
+            <i class="bi bi-cpu" style="font-size:4rem;color:var(--neon-cyan);text-shadow:var(--glow-cyan);"></i>
+            <h4 class="mt-3" style="font-family:var(--font-display);color:var(--neon-cyan);text-shadow:0 0 10px rgba(0,240,255,0.3);">欢迎使用大学新生报到管理系统</h4>
+            <p style="color:rgba(200,214,229,0.4);font-family:var(--font-mono);">如需更多功能，请联系管理员</p>
+        </div></div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body></html>

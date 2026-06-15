@@ -1,0 +1,57 @@
+<html th:replace="~{fragments/admin_layout :: layout(~{::content})}" xmlns:th="http://www.thymeleaf.org">
+<body><div th:fragment="content">
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h5><i class="bi bi-people me-2"></i>用户信息管理</h5>
+    <a href="/admin/users/add" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg"></i> 添加用户</a>
+</div>
+<div class="search-form">
+    <form method="get" class="row g-2 align-items-end">
+        <div class="col-md-3"><label class="form-label">用户名</label><input type="text" class="form-control form-control-sm" name="searchUsername" th:value="${searchUsername}" placeholder="模糊搜索用户名"></div>
+        <div class="col-md-3"><label class="form-label">真实姓名</label><input type="text" class="form-control form-control-sm" name="searchRealName" th:value="${searchRealName}" placeholder="模糊搜索姓名"></div>
+        <div class="col-md-2"><label class="form-label">角色</label><select class="form-select form-select-sm" name="searchRole"><option value="">全部</option><option value="admin" th:selected="${searchRole == 'admin'}">管理员</option><option value="user" th:selected="${searchRole == 'user'}">普通用户</option></select></div>
+        <div class="col-md-2"><label class="form-label">手机号码</label><input type="text" class="form-control form-control-sm" name="searchPhone" th:value="${searchPhone}" placeholder="模糊搜索手机号"></div>
+        <div class="col-md-2"><button type="submit" class="btn btn-primary btn-sm w-100"><i class="bi bi-search"></i> 搜索</button><a href="/admin/users" class="btn btn-outline-secondary btn-sm w-100 mt-1">重置</a></div>
+    </form>
+</div>
+<div class="card table-card">
+    <div class="card-header">
+        <span>共 <strong th:text="${page.total}">0</strong> 条记录</span>
+        <form method="post" action="/admin/users/batchDelete" id="batchForm" onsubmit="return confirm('确定要删除选中的用户吗？')">
+            <button type="submit" class="btn btn-danger btn-sm" id="batchBtn" disabled><i class="bi bi-trash"></i> 批量删除</button>
+        </form>
+    </div>
+    <div class="card-body p-0"><div class="table-responsive"><table class="table table-hover mb-0">
+        <thead class="table-light"><tr>
+            <th width="40"><input type="checkbox" id="selectAll" onchange="toggleAll(this)"></th>
+            <th width="60">头像</th><th>用户名</th><th>真实姓名</th><th>角色</th><th>手机号码</th><th>邮箱</th><th>注册时间</th><th width="150">操作</th>
+        </tr></thead>
+        <tbody>
+            <tr th:if="${page.records.empty}"><td colspan="9"><div class="empty-state"><i class="bi bi-inbox"></i><p>暂无用户数据</p></div></td></tr>
+            <tr th:each="u : ${page.records}">
+                <td><input th:if="${u.id != session.userId}" type="checkbox" name="ids" th:value="${u.id}" form="batchForm" onchange="updateBatchBtn()"></td>
+                <td><img th:if="${u.photo}" th:src="'/uploads/' + ${u.photo}" class="photo-thumb" alt="头像"><i th:unless="${u.photo}" class="bi bi-person-circle fs-4 text-muted"></i></td>
+                <td th:text="${u.username}"></td><td th:text="${u.realName ?: '-'}"></td>
+                <td><span class="badge bg-primary" th:if="${u.role == 'admin'}">管理员</span><span class="badge bg-secondary" th:unless="${u.role == 'admin'}">普通用户</span></td>
+                <td th:text="${u.phone ?: '-'}"></td><td th:text="${u.email ?: '-'}"></td>
+                <td th:text="${u.createTime}"></td>
+                <td>
+                    <a th:href="@{/admin/users/edit/{id}(id=${u.id})}" class="btn btn-warning btn-sm"><i class="bi bi-pencil"></i></a>
+                    <a th:if="${u.id != session.userId}" th:href="@{/admin/users/delete/{id}(id=${u.id})}" class="btn btn-danger btn-sm" onclick="return confirm('确定要删除吗？')"><i class="bi bi-trash"></i></a>
+                </td>
+            </tr>
+        </tbody>
+    </table></div></div>
+    <div class="pagination-wrapper" th:if="${page.pages > 1}"><nav><ul class="pagination pagination-sm">
+        <li class="page-item" th:classappend="${!page.hasPrevious()} ? 'disabled'"><a class="page-link" th:href="@{/admin/users(page=${page.current - 1}, searchUsername=${searchUsername}, searchRealName=${searchRealName}, searchRole=${searchRole}, searchPhone=${searchPhone})}">上一页</a></li>
+        <th:block th:each="p : ${#numbers.sequence(1, page.pages)}">
+            <li class="page-item" th:classappend="${p == page.current} ? 'active'"><a class="page-link" th:href="@{/admin/users(page=${p}, searchUsername=${searchUsername}, searchRealName=${searchRealName}, searchRole=${searchRole}, searchPhone=${searchPhone})}" th:text="${p}"></a></li>
+        </th:block>
+        <li class="page-item" th:classappend="${!page.hasNext()} ? 'disabled'"><a class="page-link" th:href="@{/admin/users(page=${page.current + 1}, searchUsername=${searchUsername}, searchRealName=${searchRealName}, searchRole=${searchRole}, searchPhone=${searchPhone})}">下一页</a></li>
+    </ul></nav></div>
+</div>
+</div>
+<script th:inline="javascript">
+function toggleAll(s){document.querySelectorAll('input[name="ids"]').forEach(c=>c.checked=s.checked);updateBatchBtn();}
+function updateBatchBtn(){document.getElementById('batchBtn').disabled=document.querySelectorAll('input[name="ids"]:checked').length===0;}
+</script>
+</body></html>
