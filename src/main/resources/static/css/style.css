@@ -175,30 +175,30 @@ body::before {
     50% { box-shadow: 0 0 20px rgba(0,240,255,0.9), 0 0 60px rgba(0,240,255,0.4); }
 }
 .auth-card .card-header h3 {
-    font-family: var(--font-display);
-    font-weight: 700; font-size: 1.2rem;
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    font-weight: 700; font-size: 1.3rem;
     color: var(--neon-cyan);
     text-shadow: 0 0 20px rgba(0,240,255,0.5);
     margin-top: 1rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    letter-spacing: 0.06em;
 }
-.auth-card .card-header p { color: rgba(0,240,255,0.5); font-size: 0.8rem; margin-top: 0.3rem; }
+.auth-card .card-header p { color: rgba(0,240,255,0.5); font-size: 0.82rem; margin-top: 0.3rem; font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; }
 .auth-card .card-body { padding: 1.5rem 2.2rem 2.2rem; }
 .auth-card .form-label {
-    font-weight: 600; font-size: 0.7rem;
+    font-weight: 600; font-size: 0.78rem;
     color: var(--neon-cyan);
-    text-transform: uppercase; letter-spacing: 0.15em;
+    letter-spacing: 0.06em;
     margin-bottom: 0.4rem;
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
 }
 .auth-card .form-control {
     background: rgba(0,240,255,0.03);
     border: 1px solid rgba(0,240,255,0.2);
     border-radius: var(--radius);
     padding: 0.65rem 0.9rem;
-    font-size: 0.85rem; color: #e0e8ff;
+    font-size: 0.88rem; color: #e0e8ff;
     transition: var(--transition);
-    font-family: var(--font-mono);
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
 }
 .auth-card .form-control:focus {
     border-color: var(--neon-cyan);
@@ -289,32 +289,31 @@ body::before {
     animation: iconPulse 4s ease-in-out infinite;
 }
 .admin-sidebar .sidebar-header h5 {
-    font-family: var(--font-display);
-    font-size: 0.85rem; font-weight: 700; margin: 0;
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    font-size: 0.9rem; font-weight: 700; margin: 0;
     color: var(--neon-cyan);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.06em;
     text-shadow: 0 0 10px rgba(0,240,255,0.5);
 }
 .admin-sidebar .sidebar-header small {
-    color: rgba(0,240,255,0.4);
-    font-size: 0.65rem;
-    font-family: var(--font-mono);
-    letter-spacing: 0.05em;
+    color: rgba(0,240,255,0.5);
+    font-size: 0.7rem;
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    letter-spacing: 0.03em;
 }
 .admin-sidebar .nav { padding: 0.6rem 0; }
 .admin-sidebar .nav-link {
     color: rgba(200,214,229,0.55) !important;
     padding: 0.6rem 1.3rem;
     margin: 2px 0.6rem;
-    font-size: 0.78rem; font-weight: 500;
+    font-size: 0.82rem; font-weight: 500;
     border-radius: var(--radius);
     transition: var(--transition);
     display: flex; align-items: center; gap: 0.6rem;
     position: relative;
     text-decoration: none;
-    font-family: var(--font-body);
-    letter-spacing: 0.04em;
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    letter-spacing: 0.02em;
 }
 .admin-sidebar .nav-link i { font-size: 1rem; width: 20px; text-align: center; color: rgba(0,240,255,0.4); }
 .admin-sidebar .nav-link:hover {
@@ -325,11 +324,11 @@ body::before {
 }
 .admin-sidebar .nav-link:hover i { color: var(--neon-cyan); }
 .admin-sidebar .nav-section {
-    color: rgba(0,240,255,0.25);
-    font-size: 0.6rem; font-weight: 700;
-    text-transform: uppercase; letter-spacing: 0.2em;
+    color: rgba(0,240,255,0.35);
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.12em;
     padding: 1rem 1.3rem 0.4rem;
-    font-family: var(--font-display);
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
 }
 
 .admin-main { flex: 1; margin-left: 260px; }
@@ -341,19 +340,41 @@ body::before {
     display: flex; justify-content: space-between; align-items: center;
     position: sticky; top: 0; z-index: 999;
 }
-.admin-topbar .fw-bold { color: var(--neon-cyan) !important; font-family: var(--font-display); letter-spacing: 0.06em; }
+.admin-topbar .fw-bold { color: var(--neon-cyan) !important; font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; letter-spacing: 0.04em; font-size: 0.95rem; }
 .admin-content { padding: 1.8rem; }
 
 /* ===== 页面标题 ===== */
 .page-title {
-    font-family: var(--font-display);
-    font-size: 1.1rem;
-    color: var(--neon-cyan);
-    text-shadow: 0 0 15px rgba(0,240,255,0.4);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.04em;
     margin-bottom: 1.5rem;
     display: flex; align-items: center; gap: 0.6rem;
+}
+.page-title i { color: var(--neon-cyan); }
+
+/* ===== 深色背景下文字可见性修复 ===== */
+.admin-content h4, .admin-content h5, .admin-content h6 {
+    color: #e8edf5;
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+}
+.admin-content .text-muted {
+    color: #8899bb !important;
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+}
+.admin-content p, .admin-content span, .admin-content td, .admin-content label {
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+}
+/* 表格内文字 */
+.table tbody td {
+    color: #bcc8dd;
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    font-size: 0.82rem;
+}
+/* 卡片内描述文字 */
+.stat-card .text-muted, .card .text-muted, .text-muted, small.text-muted {
+    color: #8899bb !important;
 }
 
 /* ============================================
@@ -397,20 +418,30 @@ body::before {
 .stat-card:nth-child(4) .icon-box { color: var(--neon-amber); border-color: var(--neon-amber); box-shadow: 0 0 10px rgba(255,170,0,0.6),0 0 30px rgba(255,170,0,0.2); }
 .stat-card:nth-child(5) .icon-box { color: var(--neon-red); border-color: var(--neon-red); box-shadow: 0 0 10px rgba(255,51,102,0.6),0 0 30px rgba(255,51,102,0.2); }
 .stat-card:nth-child(6) .icon-box { color: var(--neon-blue); border-color: var(--neon-blue); box-shadow: var(--glow-blue); }
+/* 统计卡片标签文字 — 高可见度 */
+.stat-label-text {
+    font-size: 0.9rem !important;
+    font-weight: 600;
+    color: #ccd6ee !important;
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.3rem;
+}
+
 .stat-card .stat-number {
-    font-family: var(--font-display);
+    font-family: 'Orbitron', 'Microsoft YaHei', sans-serif;
     font-size: 2.4rem; font-weight: 800;
-    color: var(--neon-cyan);
-    text-shadow: 0 0 15px rgba(0,240,255,0.5);
+    color: #ffffff;
+    text-shadow: 0 0 20px rgba(0,240,255,0.6), 0 0 40px rgba(0,240,255,0.3);
     line-height: 1;
 }
 .stat-card .stat-label {
-    font-size: 0.72rem;
-    color: rgba(200,214,229,0.6);
-    font-family: var(--font-mono);
-    letter-spacing: 0.06em;
+    font-size: 0.85rem;
+    color: #99aacc;
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.04em;
     margin-top: 0.3rem;
-    text-transform: uppercase;
 }
 
 /* ============================================
@@ -425,17 +456,18 @@ body::before {
     box-shadow: 0 2px 15px rgba(0,0,0,0.3);
 }
 .search-form .form-label {
-    font-size: 0.68rem; font-weight: 600;
+    font-size: 0.75rem; font-weight: 600;
     color: var(--neon-cyan);
-    text-transform: uppercase; letter-spacing: 0.12em;
-    font-family: var(--font-display);
+    letter-spacing: 0.06em;
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
 }
 .search-form .form-control, .search-form .form-select {
     background: rgba(0,240,255,0.03);
     border: 1px solid rgba(0,240,255,0.15);
     border-radius: var(--radius);
     color: #c8d6e5;
-    font-size: 0.8rem; font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
     padding: 0.45rem 0.7rem;
     transition: var(--transition);
 }
@@ -448,10 +480,9 @@ body::before {
 .search-form .form-select option { background: var(--space-850); color: #c8d6e5; }
 
 .btn-neon-sm {
-    font-family: var(--font-display);
-    font-size: 0.7rem; font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.04em;
     padding: 0.4rem 1rem;
     border: 1px solid var(--neon-cyan);
     background: transparent;
@@ -466,10 +497,9 @@ body::before {
     box-shadow: 0 0 15px rgba(0,240,255,0.4);
 }
 .btn-neon-sm-outline {
-    font-family: var(--font-display);
-    font-size: 0.7rem; font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.04em;
     padding: 0.4rem 1rem;
     border: 1px solid rgba(200,214,229,0.2);
     background: transparent;
@@ -496,19 +526,19 @@ body::before {
     border-bottom: 1px solid rgba(0,240,255,0.1);
     padding: 0.9rem 1.3rem;
     display: flex; justify-content: space-between; align-items: center;
-    font-family: var(--font-mono);
-    font-size: 0.78rem; color: var(--neon-cyan);
-    letter-spacing: 0.05em;
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    font-size: 0.82rem; color: var(--neon-cyan);
+    letter-spacing: 0.03em;
 }
 .table { margin: 0; }
 .table thead {
     background: rgba(0,240,255,0.03);
 }
 .table thead th {
-    font-family: var(--font-display);
-    font-size: 0.65rem; font-weight: 700;
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    font-size: 0.75rem; font-weight: 700;
     color: var(--neon-cyan);
-    text-transform: uppercase; letter-spacing: 0.1em;
+    letter-spacing: 0.06em;
     padding: 0.8rem 0.8rem;
     border-bottom: 1px solid rgba(0,240,255,0.1);
 }
@@ -537,7 +567,7 @@ body::before {
 }
 
 /* Badge 霓虹版 */
-.badge { font-family: var(--font-display); letter-spacing: 0.06em; font-size: 0.65rem; }
+.badge { font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; letter-spacing: 0.03em; font-size: 0.7rem; font-weight: 600; }
 .badge.bg-primary { background: transparent !important; color: var(--neon-cyan); border: 1px solid var(--neon-cyan); box-shadow: 0 0 8px rgba(0,240,255,0.3); }
 .badge.bg-success { background: transparent !important; color: var(--neon-green); border: 1px solid var(--neon-green); box-shadow: 0 0 8px rgba(0,255,136,0.3); }
 .badge.bg-info { background: transparent !important; color: var(--neon-magenta); border: 1px solid var(--neon-magenta); box-shadow: 0 0 8px rgba(255,0,255,0.3); }
@@ -574,11 +604,11 @@ body::before {
     box-shadow: 0 4px 25px rgba(0,0,0,0.4);
 }
 .form-section-title {
-    font-family: var(--font-display);
-    font-size: 0.9rem; font-weight: 700;
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    font-size: 0.95rem; font-weight: 700;
     color: var(--neon-cyan);
     text-shadow: 0 0 10px rgba(0,240,255,0.3);
-    text-transform: uppercase; letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     padding-bottom: 0.5rem; margin-bottom: 1.2rem;
     border-bottom: 1px solid rgba(0,240,255,0.1);
     position: relative;
@@ -590,16 +620,17 @@ body::before {
     background: var(--neon-cyan);
     box-shadow: 0 0 8px var(--neon-cyan);
 }
-.form-card .form-label { font-weight: 600; font-size: 0.72rem; color: rgba(200,214,229,0.7); margin-bottom: 0.3rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.form-card .form-label { font-weight: 600; font-size: 0.82rem; color: #bcc8ee; margin-bottom: 0.4rem; letter-spacing: 0.04em; font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; }
 .form-card .form-control, .form-card .form-select {
     background: rgba(0,240,255,0.03);
-    border: 1px solid rgba(0,240,255,0.12);
+    border: 1px solid rgba(0,240,255,0.15);
     border-radius: var(--radius);
-    color: #c8d6e5;
-    padding: 0.5rem 0.75rem; font-size: 0.82rem;
-    font-family: var(--font-mono);
+    color: #dde4f5;
+    padding: 0.5rem 0.75rem; font-size: 0.85rem;
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
     transition: var(--transition);
 }
+.form-card .form-control::placeholder { color: rgba(200,214,229,0.35); }
 .form-card .form-control:focus, .form-card .form-select:focus {
     border-color: var(--neon-cyan);
     box-shadow: 0 0 12px rgba(0,240,255,0.15);
@@ -610,9 +641,8 @@ body::before {
 
 /* 霓虹按钮 */
 .btn-cyber-primary {
-    font-family: var(--font-display);
-    font-weight: 600; letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    font-weight: 600; letter-spacing: 0.06em;
     padding: 0.55rem 1.5rem;
     border: 1px solid var(--neon-cyan);
     background: transparent;
@@ -628,6 +658,31 @@ body::before {
     color: var(--space-950);
     box-shadow: 0 0 25px rgba(0,240,255,0.5);
 }
+
+/* Bootstrap text-primary 在深色背景下的覆盖 */
+.text-primary { color: var(--neon-cyan) !important; }
+
+/* 表格操作按钮可见性 */
+.table .btn-warning { background: rgba(255,170,0,0.15) !important; color: #ffbb33 !important; border: 1px solid rgba(255,170,0,0.3) !important; font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; font-weight: 600; }
+.table .btn-danger { background: rgba(255,51,102,0.15) !important; color: #ff5577 !important; border: 1px solid rgba(255,51,102,0.3) !important; font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; font-weight: 600; }
+.table .btn-info { background: rgba(0,240,255,0.15) !important; color: #33f5ff !important; border: 1px solid rgba(0,240,255,0.3) !important; font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; font-weight: 600; }
+.table .btn-sm { padding: 0.3rem 0.6rem; font-size: 0.72rem; border-radius: 4px; }
+
+/* 页面主按钮 */
+.btn-primary {
+    background: rgba(0,240,255,0.15) !important;
+    color: var(--neon-cyan) !important;
+    border: 1px solid rgba(0,240,255,0.3) !important;
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    font-weight: 600;
+}
+.btn-primary:hover { background: var(--neon-cyan) !important; color: var(--space-950) !important; }
+.btn-outline-secondary {
+    color: #8899bb !important;
+    border-color: rgba(200,214,229,0.2) !important;
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+}
+.btn-outline-secondary:hover { background: rgba(200,214,229,0.1) !important; color: #aabbcc !important; }
 
 /* ===== 空状态 ===== */
 .empty-state { text-align: center; padding: 3.5rem; color: rgba(200,214,229,0.3); }
@@ -648,13 +703,13 @@ body::before {
 
 /* ===== 统计查询 ===== */
 .stats-section h5 {
-    font-family: var(--font-display);
-    font-weight: 700; font-size: 0.95rem;
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    font-weight: 700; font-size: 1rem;
     color: var(--neon-cyan);
     border-left: 3px solid var(--neon-cyan);
     padding-left: 1rem;
     box-shadow: -3px 0 15px rgba(0,240,255,0.3);
-    text-transform: uppercase; letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
 }
 
 /* ===== 用户中心 ===== */
@@ -696,7 +751,7 @@ body::before {
 input[type="checkbox"] { accent-color: var(--neon-cyan); width: 16px; height: 16px; }
 
 /* Alert */
-.alert { background: rgba(10,20,40,0.9); border: 1px solid rgba(0,240,255,0.2); color: var(--neon-cyan); font-family: var(--font-mono); }
+.alert { background: rgba(10,20,40,0.9); border: 1px solid rgba(0,240,255,0.2); color: var(--neon-cyan); font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; }
 .alert-success { border-color: rgba(0,255,136,0.3); color: var(--neon-green); }
 .alert-danger { border-color: rgba(255,51,102,0.3); color: var(--neon-red); }
 .alert-warning { border-color: rgba(255,170,0,0.3); color: var(--neon-amber); }

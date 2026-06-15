@@ -7,7 +7,7 @@
 <div class="card stat-card"><div class="card-body">
     <form method="post" enctype="multipart/form-data">
         <div class="row">
-            <div class="col-md-6 mb-3"><label class="form-label">用户名 <span class="text-danger">*</span></label><input type="text" class="form-control" name="username" th:value="${user?.username}" th:readonly="${user != null}" required><small class="text-muted" th:if="${user != null}">用户名不可修改</small></div>
+            <div class="col-md-6 mb-3"><label class="form-label">用户名 <span class="text-danger">*</span></label><input type="text" class="form-control" name="username" th:value="${user?.username}" th:readonly="${user != null}" required><small style="color:#8899bb;font-family:'Microsoft YaHei','PingFang SC',sans-serif;" th:if="${user != null}">用户名不可修改</small></div>
             <div class="col-md-6 mb-3"><label class="form-label">密码<span class="text-danger" th:if="${user == null}">*</span></label><input type="password" class="form-control" name="password" th:placeholder="${user != null} ? '留空则不修改密码' : '请输入密码'" th:required="${user == null}" minlength="6"></div>
         </div>
         <div class="row">
